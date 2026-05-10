@@ -1,0 +1,26 @@
+<%@page import="mvc_olx.dto.Customer"%>
+<%
+    Customer navCustomer = (Customer) session.getAttribute("customer");
+%>
+<div class="nav">
+    <div class="nav-inner">
+        <a class="nav-brand" href="Home.jsp">OLX</a>
+        <div class="nav-links">
+            <a class="nav-link" href="displayproducts">Buy</a>
+            <% if (navCustomer != null) { %>
+                <a class="nav-link" href="AddProduct.jsp">Sell</a>
+                <a class="nav-link" href="wallet">Wallet</a>
+                <a class="nav-link" href="logout">Logout</a>
+            <% } else { %>
+                <a class="nav-link" href="Login.jsp">Login</a>
+                <a class="nav-link" href="Signup.jsp">Signup</a>
+            <% } %>
+        </div>
+        <% if (navCustomer != null) { %>
+            <div class="nav-badge" title="Wallet balance">
+                Balance: Rs <%= String.format("%.2f", navCustomer.getWallet()) %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
